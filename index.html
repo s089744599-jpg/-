@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>דגים גדלים🐠</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ניווט מהיר עליון -->
+    <nav class="top-nav">
+        <button onclick="goToProfilePage()" class="nav-shortcut-btn">👤 פרופיל אישי</button>
+        <button onclick="showPage('scoreboard-page')" class="nav-shortcut-btn">🏆 טבלת שיאים</button>
+    </nav>
+
+    <!-- עמוד הבית -->
+    <div id="home-page" class="page active">
+        <main>
+            <h1>🐠משחק דגים גדלים🐠</h1>
+            <p>🌊אכלו דגים קטנים מכם כדי לגדול, והישמרו מהדגים הגדולים!🌊</p>
+            
+            <div class="main-buttons-container">
+                <button onclick="startGameFromNav()" class="btn btn-start">🎮 תחילת משחק</button>
+                <div class="auth-buttons-row">
+                    <button onclick="showPage('register-page')" class="btn btn-secondary">🗝️הרשמה </button>
+                    <button onclick="showPage('login-page')" class="btn btn-secondary"> 🔓התחברות</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- עמוד הרשמה -->
+    <div id="register-page" class="page">
+        <h2>🗝️הרשמה למשחק</h2>
+        <input type="text" id="reg-username" placeholder="בחרי שם משתמש"><br>
+        <input type="password" id="reg-password" placeholder="בחרי סיסמה"><br>
+        <br>
+        <div class="main-buttons-container">
+            <button onclick="handleRegister()" class="btn btn-start">הרשם עכשיו</button>
+            <button onclick="showPage('home-page')" class="btn btn-back">חזרה למסך הבית</button>
+        </div>
+    </div>
+
+    <!-- עמוד התחברות -->
+    <div id="login-page" class="page">
+        <h2>🔓התחברות</h2>
+        <input type="text" id="login-username" placeholder="שם משתמש"><br>
+        <input type="password" id="login-password" placeholder="סיסמה"><br>
+        <br>
+        <div class="main-buttons-container">
+            <button onclick="handleLogin()" class="btn btn-start">התחבר</button>
+            <button onclick="showPage('home-page')" class="btn btn-back">🏠חזרה למסך הבית</button>
+        </div>
+    </div>
+
+    <!-- עמוד המשחק -->
+    <div id="game-page" class="page">
+        <h2>🦈🦈דגים גדלים</h2>
+        <div class="game-container">
+            <div id="game-timer"> 00:0⏰</div>
+            <p id="game-instructions">השתמשי בחצי המקלדת כדי להזיז את הדג.</p>
+            <canvas id="gameCanvas" width="1300" height="600" style="background-color: #94e9f4; border: 2px solid #79d4fb; cursor: crosshair;"></canvas>
+            <button id="restart-btn" onclick="restartGame()">🔄 משחק חוזר</button>
+            <button id="home-btn" onclick="goToHomeFromGame()">🏠חזרה למסך הבית</button>    
+        </div>
+    </div>
+
+    <!-- עמוד טבלת שיאים -->
+    <div id="scoreboard-page" class="page">
+        <h2>טבלת השיאים של הים 🏆</h2>
+        <p>הדגים המובילים:🏅</p>
+        <ol id="score-list"></ol>
+        <br>
+        <button onclick="showPage('home-page')" class="btn btn-back">🏠חזרה למסך הבית</button>
+    </div>
+
+    <!-- עמוד פרופיל אישי -->
+    <div id="profile-page" class="page">
+        <h2>פרופיל שחקנית 👤</h2>
+        <div class="profile-card">
+            <p style="margin-bottom: 15px; font-size: 24px; text-align: center; color: #ffcc00;"><strong id="prof-title">שלום, אורחת</strong></p>
+            <hr style="border-color: rgba(255, 255, 255, 0.2); margin-bottom: 15px;">
+            <div>🎮 <strong>מספר משחקים:</strong> <span id="prof-games">0</span></div>
+            <div>🏆 <strong>מספר ניצחונות:</strong> <span id="prof-wins">0</span></div>
+            <div>❌ <strong>מספר הפסדים:</strong> <span id="prof-losses">0</span></div>
+            <div>📈 <strong>אחוז הצלחה:</strong> <span id="prof-accuracy">0%</span></div>
+            <div>⭐ <strong>שיא ניקוד אישי:</strong> <span id="prof-highscore">0</span></div>
+            <div>⏱️ <strong>זמן משחק ממוצע:</strong> <span id="prof-avgtime">0 שניות</span></div>
+        </div>
+        
+        <div class="main-buttons-container">
+            <button onclick="startGameFromNav()" class="btn btn-start">🎮 תחילת משחק</button>
+            <button onclick="showPage('home-page')" class="btn btn-back">🏠חזרה למסך הבית</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

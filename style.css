@@ -1,0 +1,312 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #072138 0%, #0b3d66 50%, #185a8c 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  direction: rtl; 
+}
+
+/* סרגל ניווט קיצורי דרך */
+.top-nav {
+  position: absolute;
+  top: 20px;
+  left: 20px; 
+  display: flex;
+  gap: 12px;
+  z-index: 100;
+}
+
+.nav-shortcut-btn {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-shortcut-btn:hover {
+  background: rgba(0, 229, 255, 0.2);
+  border-color: #00e5ff;
+  transform: translateY(-2px);
+}
+
+/* ניהול מעברי עמודים */
+.page {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 60px 20px 20px 20px;
+}
+
+.page.active {
+  display: flex;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 { 
+  font-size: 3.2rem; 
+  margin-bottom: 15px; 
+  color: #00e5ff; 
+  text-shadow: 0 4px 10px rgba(0, 229, 255, 0.2); 
+}
+
+h2 { 
+  font-size: 2.3rem; 
+  margin-bottom: 20px; 
+  color: #ffcc00; 
+}
+
+p { 
+  font-size: 1.1rem; 
+  max-width: 500px; 
+  margin-bottom: 30px; 
+  color: #e1f5fe; 
+}
+
+/* כפתורים ומיכלים */
+.main-buttons-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.auth-buttons-row {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+}
+
+.auth-buttons-row .btn {
+  flex: 1;
+}
+
+.btn {
+  width: 100%;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-start {
+  background: linear-gradient(45deg, #00cb82, #00ff88);
+  color: #072138;
+  font-size: 18px;
+  padding: 16px 32px;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.btn-secondary:hover {
+  background: #ffffff;
+  color: #0b3d66;
+}
+
+.btn-back {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 14px;
+}
+
+/* טפסים ושדות קלט */
+input[type="text"], 
+input[type="password"] {
+  width: 100%;
+  max-width: 340px;
+  padding: 14px 20px;
+  margin-bottom: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 16px;
+  text-align: center;
+  outline: none;
+}
+
+input[type="text"]:focus, 
+input[type="password"]:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+}
+
+/* כרטיסיות נתונים וטבלאות */
+.profile-card, 
+#scoreboard-page ol {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  padding: 30px;
+  width: 100%;
+  max-width: 400px;
+  margin: 10px auto 25px auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.profile-card div {
+  margin-bottom: 10px;
+  text-align: right;
+  font-size: 1.05rem;
+}
+
+#scoreboard-page ol { 
+  text-align: right; 
+  padding-right: 25px; 
+}
+
+#scoreboard-page li { 
+  font-size: 1.1rem; 
+  padding: 8px 0; 
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+}
+
+#scoreboard-page li:last-child { 
+  border-bottom: none; 
+}
+
+#scoreboard-page .btn-back {
+  max-width: 200px;
+  margin: 0 auto;
+}
+
+/* רכיבי הקנבס והמשחק */
+.game-container { 
+  position: relative; 
+  display: inline-block; 
+  background: #0b3d66; 
+  border-radius: 16px; 
+  padding: 5px; 
+}
+
+#gameCanvas { 
+  display: block; 
+  border-radius: 8px; 
+}
+
+#game-timer { 
+  position: absolute; 
+  top: 25px; 
+  right: 30px; 
+  font-size: 1.2rem; 
+  font-weight: bold; 
+  color: #004d40; 
+  background-color: rgba(255, 255, 255, 0.9); 
+  padding: 6px 16px; 
+  border-radius: 30px; 
+  z-index: 10; 
+}
+
+#game-instructions { 
+  position: absolute; 
+  top: 35%; 
+  left: 50%; 
+  transform: translate(-50%, -50%); 
+  z-index: 5; 
+  background: rgba(255, 255, 255, 0.95); 
+  padding: 12px 24px; 
+  border-radius: 30px; 
+  color: #0b3d66; 
+  font-weight: bold; 
+  opacity: 1; 
+  transition: opacity 1.5s ease; 
+}
+
+#game-instructions.fade-out { 
+  opacity: 0; 
+}
+
+#game-page #restart-btn, 
+#game-page #home-btn {
+  width: 180px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  line-height: 48px !important;
+  font-size: 16px !important;
+  border-radius: 50px !important;
+  text-align: center !important;
+  position: absolute !important;
+  z-index: 10;
+  transform: none !important;
+}
+
+#home-btn { 
+  top: 110px !important; 
+  left: 30px !important; 
+  background: rgba(255, 255, 255, 0.25) !important; 
+  color: #ffffff !important; 
+  border: 1px solid rgba(255, 255, 255, 0.4) !important; 
+  transition: all 0.3s ease; 
+}
+
+#home-btn:hover { 
+  background: rgba(255, 255, 255, 0.4) !important; 
+}
+
+#restart-btn { 
+  top: 110px !important; 
+  left: 30px !important; 
+  background: linear-gradient(45deg, #78909c, #b0bec5) !important; 
+  color: #072138 !important; 
+  display: none; 
+  transition: all 0.3s ease;
+  border: none !important;
+}
+
+/* עימוד כפתורים בסיום משחק */
+#game-page #restart-btn.game-over-layout {
+  display: block !important; 
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(10px, -50%) !important; 
+}
+
+#game-page #home-btn.game-over-layout {
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-190px, -50%) !important; 
+  background: linear-gradient(45deg, #78909c, #b0bec5) !important;
+  color: #072138 !important;
+  border: none !important;
+}
